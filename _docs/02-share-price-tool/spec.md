@@ -10,17 +10,24 @@ Learn LangChain tool calling: a user asks for a company's share price, the LLM d
 - Input is a LangChain `HumanMessage`.
 
 ## Behavior
-1. The app sends a hardcoded `HumanMessage`: `What is the share price of Amazon?`
-2. The model, with the tool bound, responds with a tool call.
-3. The app executes the tool with the model's arguments.
-4. The tool result goes back to the model (as a `ToolMessage`), which writes the final answer.
-5. The answer is printed in the terminal.
+*(Updated by ECP-001: menu input and a second tool.)*
+1. The app shows a menu: `1` = share price, `2` = weather report. Any other input prints an error and exits without calling the LLM.
+2. The choice selects a hardcoded `HumanMessage`: `What is the share price of Amazon?` or `What is the weather in Paris?`
+3. The model, with both tools bound, picks one and responds with a tool call. Our code does not map the menu choice to a tool.
+4. The app executes the tool with the model's arguments.
+5. The tool result goes back to the model (as a `ToolMessage`), which writes the final answer.
+6. The answer is printed in the terminal.
 
-Target output format:
+Target output formats:
 
 ```
 Amazon (AMZN) is at **$198.00** per share
+Weather in Paris: **18°C**, partly cloudy, light wind
 ```
+
+## Tool: `get_weather` (added by ECP-001)
+- `@tool` with a docstring. Input: `city: str`.
+- Output: a fictional report from a small fixed dict (Paris, London, New York, Tokyo). Unknown cities return a "not found" message.
 
 ## Tool: `get_share_price`
 - Defined with the `@tool` decorator, with a docstring so the model knows when to use it.
@@ -40,7 +47,7 @@ Amazon (AMZN) is at **$198.00** per share
 - Output format is enforced through a system message: "Answer in the format: `<Company> (<TICKER>) is at **$<price>** per share`".
 
 ## Decisions (confirmed by owner)
-1. **Input:** hardcoded message in the code, no user input.
+1. **Input:** hardcoded messages in the code; since ECP-001 the user picks one via the menu.
 2. **Fake prices:** a small fixed dict.
 3. **Loop style:** manual single round-trip, no LangGraph (and no `create_agent`).
 
