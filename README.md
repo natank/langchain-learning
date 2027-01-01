@@ -7,17 +7,28 @@ A hands-on workspace for learning the LangChain stack (LangChain, LangGraph, Lan
 ```
 langchain-learning/
 ├── README.md        # this file
-├── _docs/           # governing docs, one sub folder per app
+├── _docs/           # governing docs for all apps (the `docs` branch, see below)
 │   └── <app-name>/  # instructions, specs, plans for that app
 └── <app-name>/      # the practice program itself
 ```
 
 `main` holds only the shared files. Each program lives on its own branch; see [Branches](#branches).
 
+### The `_docs` folder
+
+The docs for all programs live on a separate `docs` branch, checked out at `_docs/` as a git worktree. The folder stays the same whichever project branch is checked out, and project branches ignore it. After a fresh clone, create it once from the repo root:
+
+```bash
+git worktree add _docs docs
+```
+
+Commit and push doc changes from inside `_docs/`; they go to the `docs` branch.
+
 ## Branches
 
-- **`main` is the shared base and index.** It holds `README.md`, `CLAUDE.md`, `AGENTS.md` and `.gitignore`, and no app folders or app docs.
-- **One branch per project.** A new project branches from `main`, is named `<app-name>`, and contains only the shared files plus its own `<app-name>/` and `_docs/<app-name>/`.
+- **`main` is the shared base and index.** It holds `README.md`, `CLAUDE.md`, `AGENTS.md` and `.gitignore`, and no app folders.
+- **`docs` holds the docs of every project.** It is independent of the other branches and is never merged into them.
+- **One branch per project.** A new project branches from `main`, is named `<app-name>`, and contains only the shared files plus its own `<app-name>/`.
 - **Features branch from their parent.** A feature on top of a project branches from that project's branch and is named `<app-name>-<feature>`.
 - **Project branches are not merged into `main`.** That keeps every checkout focused on one piece of work.
 - **The journey log is maintained on `main`.** Copies of this README on project branches may be out of date.
@@ -29,6 +40,8 @@ main
 │   └── 02-share-price-tool-weather
 ├── 03-structured-output
 └── 04-langgraph-single-node
+
+docs                 (independent, checked out at _docs/)
 ```
 
 ## Conventions
@@ -43,7 +56,7 @@ main
 ## Adding a new program
 
 1. Create the branch: `git switch -c <app-name> main` (for a feature: `git switch -c <app-name>-<feature> <app-name>`).
-2. Create `_docs/<app-name>/` and write the instructions / spec / plan.
+2. Create `_docs/<app-name>/` and write the instructions / spec / plan. Commit them from inside `_docs/`.
 3. **Stop and wait for review.** The owner reviews the docs and plan and gives explicit approval (or requests changes).
 4. Only after approval, create `<app-name>/` with the code and its own README on how to run it.
 5. Run it standalone from inside its folder.

@@ -23,3 +23,6 @@ venv/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Docs live on the `docs` branch, checked out here as a worktree
+/_docs/
